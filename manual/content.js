@@ -2139,8 +2139,17 @@ const CONTENIDO = {
                    `<b>modelo</b> (todas las Tauro PC450), a un <b>tipo de máquina</b> (todas las ` +
                    `soldadoras) o a un <b>proceso</b> (todo lo MIG, por ejemplo las piezas de las ` +
                    `torchas que son comunes). Al lado se ven las máquinas que lo usan. ✕ quita un ` +
-                   `vínculo. Con "Máquina" se pueden <b>marcar varias máquinas</b> de una vez (con buscador) ` +
-                   `y se vincula a todas juntas.`
+                   `vínculo (segundo toque para confirmar). Con "Máquina" aparece la lista de máquinas con casillas: ` +
+                   `las que ya tiene vienen <b>marcadas y primero</b>; marcá las que faltan y <b>desmarcá las asignadas por ` +
+                   `error</b> (se ven en rojo) y tocá <b>Guardar máquinas</b> (si quita alguna pide un segundo toque). ` +
+                   `En "Dónde se usa", ✎ cambia la cantidad por equipo o la observación de un vínculo, y con las casillas ` +
+                   `+ <b>Quitar marcados</b> se sacan varios de una vez.`
+          },
+          {
+            titulo: "Sacar fotos con la cámara",
+            texto: `En las fichas de máquinas y repuestos (y en el alta) hay dos botones: <b>📷 Sacar foto</b> abre ` +
+                   `directo la cámara del celular o la tablet y la foto se guarda al aceptarla; <b>🖼 Elegir de la ` +
+                   `galería</b> permite elegir varias fotos ya sacadas. En la PC los dos abren el selector de archivos.`
           },
           {
             titulo: "Buscar máquinas, repuestos y personas escribiendo",

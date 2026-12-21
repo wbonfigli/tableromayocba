@@ -3476,7 +3476,10 @@ const CONTENIDO = {
                    `en la grilla. "Generar pedidos" (<code>depositoCrearPedidos</code>) crea ` +
                    `<b>un pedido por proveedor</b> en Pedidos_Compra, con PDF para mandarle. ` +
                    `Lo pedido y no recibido se descuenta del próximo sugerido. Un pedido se ` +
-                   `puede anular con motivo.`
+                   `puede anular con motivo, entero (<code>depositoAnularPedido</code>) o un solo renglón ` +
+                   `(<code>depositoAnularRenglon(idPedido, codigo, motivo)</code>, desde 2026-12-21 a: si ya se ` +
+                   `había recibido una parte, se anula lo que falta y queda anotado en OBSERVACION). En el plan, ` +
+                   `un insumo con cantidad 0 queda en la lista y no se pide.`
           },
           {
             titulo: "Compra (ingreso), precio y proveedor",
@@ -3648,9 +3651,14 @@ const CONTENIDO = {
             titulo: "Plan de compras → pedidos",
             texto: `Elegí el stock objetivo (3, 4, 6 meses u otro) y el consumo base. ` +
                    `Revisá el sugerido de cada insumo, corregí "A pedir" o el proveedor si ` +
-                   `hace falta, y tocá "Generar pedidos (uno por proveedor)". En la pestaña ` +
-                   `"Pedidos" se descarga el PDF de cada pedido para el proveedor, se anula ` +
-                   `con motivo o se recibe.`
+                   `hace falta, y tocá "Generar pedidos (uno por proveedor)". Para <b>no comprar</b> ` +
+                   `un insumo sin sacarlo de la lista, tocá <b>0</b> al lado de su cantidad (con <b>↺</b> ` +
+                   `vuelve al sugerido); <b>Poner en 0 los que se ven</b> deja en 0 todos los que muestra la ` +
+                   `lista con la búsqueda o la familia elegida (por ejemplo, todo un proveedor). "Vaciar" ` +
+                   `sigue borrando todo el listado. En la pestaña "Pedidos" se descarga el PDF de cada ` +
+                   `pedido para el proveedor, se recibe, o se anula con motivo: <b>Anular</b> en un renglón ` +
+                   `anula solo ese insumo (el resto del pedido sigue abierto) y <b>Anular todo el pedido</b> ` +
+                   `anula todos sus renglones abiertos.`
           },
           {
             titulo: "Registrar una compra",

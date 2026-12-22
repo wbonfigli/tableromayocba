@@ -2075,6 +2075,44 @@ const CONTENIDO = {
                    `máquina con frecuencia y horario fijo, avisos de preventivos vencidos y carga de la ` +
                    `intervención preventiva desde el plan. (3) <b>Listado de repuestos</b> → alta masiva ` +
                    `de códigos 7000-8999.`
+          },
+          {
+            titulo: "Plan de preventivos dinámico (Panol_Preventivos.gs, versión 2026-12-21 b)",
+            texto: `Pestaña <b>Plan de preventivos</b>. <code>preventivosPlan({dias})</code> arma el calendario L-V (sin feriados de ` +
+                   `TIEMPOS › Feriados ni los cargados a mano) de 30/60/90 días. <b>Tiempo de cada tipo</b>: Consolidado › TAREAS ` +
+                   `(col. A código 5100-5699, col. "No Productivo - 9090301" = "Tipo - PREFIJO") + ACC-HERRAJES (col. 9090301 = minutos); ` +
+                   `1 minuto = sin medir (aviso de cronómetro, entra igual). <b>Configuración por tipo</b>: hoja <code>Mant_Prev_Tipos</code> ` +
+                   `(se arma sola desde el Consolidado; PREFIJO, TIPO, COD TAREA, MINUTOS vacío = estándar, FUENTE USO TENENCIA / PUESTO / ` +
+                   `CALENDARIO, % USO, PERIODO DIAS 90, HORAS ENTRE PREVENTIVOS vacío = promedio del tipo × período, MIN 15 / MAX 180 días, ` +
+                   `FRANJA, AGRUPAR ZONA, CRITICIDAD, ACTIVO). Prefijo repetido (PL) y prefijos de máquinas sin tipo → avisos. ` +
+                   `<b>Máquinas</b>: columnas nuevas CRITICIDAD, ZONA (vacío = sector del puesto) y PREVENTIVO (NO = fuera) en Maquinas. ` +
+                   `<b>Uso</b> (<code>prvUso_</code>, caché 3 h, lo renueva el precalentado): TENENCIA = Herramientas_Movimientos de la ` +
+                   `entrega a la devolución dentro de la jornada; PUESTO = minutos de TIEMPOS (sin el modelo 9090301) de cada operario ` +
+                   `en el puesto de su último retiro (consumos › PUESTO TRABAJO / MAQUINA SOLDAR, hasta 30 días antes). ` +
+                   `<b>Vencimiento</b>: desde la última intervención CERRADA (preventivo o correctivo): por uso, cuando llega a las horas ` +
+                   `de referencia según su ritmo de los últimos 60 días, entre el mínimo y el máximo; sin uso → fuera del plan; ` +
+                   `calendario → cada período. Criticidad A acorta un 15 %. Sin preventivo previo = primera vuelta repartida en el ` +
+                   `período (primero las más usadas y las que más se rompieron). Torchas / reguladores montados van con su máquina; ` +
+                   `tipos con AGRUPAR ZONA van juntos por zona. Fuera del plan también: puesto SIN USO en el plano o de baja, ` +
+                   `intervención abierta. <b>Reparto</b>: capacidad = (fin − inicio) × % a planificar (07:00-12:00 × 85 % = 255 min); ` +
+                   `las franjas (Desayuno 09:00-09:15, Almuerzo 13:00-13:30, configurables) tienen su propio cupo. Cada preventivo va al ` +
+                   `día con más lugar entre "adelantar" (5 hábiles) y "demorar" (2; no a los atrasados ni a criticidad A); lo atrasado, ` +
+                   `hoy. Repuestos vinculados sin stock → aviso (no cancela). <b>OT</b>: <code>preventivosGenerar</code> crea ` +
+                   `intervenciones PREVENTIVO ABIERTAS (ORIGEN = PLAN PREVENTIVO, FECHA PROGRAMADA) y, desde 2026-12-22 a, una OT por ` +
+                   `preventivo al <b>final de TAREAS 2026 › TAREAS</b> (<code>prvCrearOts_</code>): N = número consecutivo al mayor de la ` +
+                   `columna OT, M = fecha y hora de creación, A = OC de la configuración (1005), B = Cant (máquinas; los tableros de una ` +
+                   `zona van en una OT), C = 9090301, D = Cod Tarea del tipo, E = "Mantenimiento Preventivo", F = máquinas, O = códigos; ` +
+                   `la OT queda en la columna OT MANTENIMIENTO de cada intervención. El precalentado lo hace solo ` +
+                   `el día hábil anterior desde la hora configurada (14 h; <code>prvAutoGenerar_</code>, una vez por día, propiedad ` +
+                   `<code>mnt_prev_generado</code>). <code>preventivosReprogramar</code>: cambia la fecha de la OT o fija el día de una ` +
+                   `máquina (hoja <code>Mant_Prev_Ajustes</code>). <b>Pañol</b>: <code>preventivosPanol</code> / ` +
+                   `<code>preventivosPanolMarcar</code> (SEPARADA: a MANT, EN REPARACIÓN / EN MANTENIMIENTO y, si se elige, entrega ` +
+                   `la de reserva al mismo operario; NO_ENCONTRADA: pasa al día hábil siguiente con aviso; ROTA: la OT pasa a ` +
+                   `CORRECTIVO). <b>Correctivo</b>: <code>mantenimientoGuardarIntervencion</code> no deja cerrar un correctivo sin ` +
+                   `<code>p.preventivo</code> (lista de control PREVENTIVO de la hoja FALLAS o sin novedades): crea (o cierra el ` +
+                   `programado abierto) un PREVENTIVO CERRADO con ORIGEN "JUNTO AL CORRECTIVO" y VINCULADA cruzada. Columnas nuevas ` +
+                   `en Mant_Intervenciones: ORIGEN, FECHA PROGRAMADA, PAÑOL, VINCULADA, OT MANTENIMIENTO (la OT del técnico en Carga ` +
+                   `de Tiempos; el preventivo no se escribe solo en TIEMPOS para no duplicar lo que el técnico ya carga con su OT).`
           }
         ]
       },
@@ -2344,6 +2382,47 @@ const CONTENIDO = {
                    `la máquina vuelve a ACTIVO y se puede elegir otra vez en el pañol. Los repuestos ` +
                    `que ya se sacaron no se devuelven al editar: si se sacó de más, hacer un ajuste de ` +
                    `stock con el motivo.`
+          },
+          {
+            titulo: "📅 Plan de preventivos: cómo se arma",
+            texto: `Pestaña <b>Plan de preventivos</b>. El sistema reparte los preventivos de lunes a viernes de 7 a 12 (se ` +
+                   `planifica el 85 % para dejar lugar a imprevistos), según el tiempo estándar de cada tipo (ACC-HERRAJES del ` +
+                   `Consolidado) y el <b>uso real</b>: una amoladora muy usada (entregas del pañol) o una soldadora de un puesto con ` +
+                   `muchas horas (TIEMPOS) llega antes a su preventivo; la poco usada se estira hasta 6 meses; la que no se usó queda ` +
+                   `"fuera del plan" hasta que se use o tenga un correctivo. Cada intervención cerrada (preventivo o correctivo) ` +
+                   `vuelve el contador a cero. La torcha y el regulador van con su máquina de soldar; los tableros, juntos por zona ` +
+                   `en las franjas de desayuno o almuerzo (corte de energía). Lo atrasado pasa a los primeros días. Arriba se ` +
+                   `ven los <b>avisos</b>: tipos con tiempo sin medir (tomar cronómetro), prefijos repetidos o sin tipo, repuestos ` +
+                   `sin stock. Calendario: cada preventivo es un recuadro (borde rojo = criticidad A, ⏰ atrasado, 📌 fijado a mano, ` +
+                   `🕘 en franja); tocándolo se ve por qué está ese día y se puede <b>reprogramar</b> o <b>registrar</b>.`
+          },
+          {
+            titulo: "📅 El día a día del preventivo",
+            texto: `(1) El día hábil anterior, desde las 14 h, el sistema genera solo las <b>OT de preventivo</b> del día siguiente: ` +
+                   `la intervención abierta en Mantenimiento y la OT al final de TAREAS 2026 (número consecutivo), que el técnico usa ` +
+                   `en Carga de Tiempos; también se pueden generar con "Generar OT" (Plan del día). (2) El <b>pañol</b> ve en ` +
+                   `Herramientas › <b>Preventivos programados</b> las herramientas que tiene que separar: "✔ Separada" (si la tiene un ` +
+                   `operario, elegí la de reserva que se le entrega), "No se encuentra" (pasa al día siguiente con aviso de faltante) ` +
+                   `o "Está rota" (pasa a correctivo). (3) El técnico abre <b>Plan del día</b>, toca <b>Registrar</b> en cada máquina, ` +
+                   `completa la lista de control y cierra; con "Traer la OT en curso del técnico" queda anotada la OT de ` +
+                   `Carga de Tiempos. (4) Si no se pudo hacer, tocá el preventivo › <b>Reprogramar</b> al día que corresponda. ` +
+                   `(5) "🖨 Imprimir semana" saca la planilla de la semana para el técnico y los encargados de puesto.`
+          },
+          {
+            titulo: "Cerrar un correctivo: el preventivo es obligatorio",
+            texto: `Al pasar un correctivo a <b>Cerrada</b> aparece el cuadro <b>Preventivo de la máquina</b>: elegí el estado ` +
+                   `de cada punto de la lista de control (o "sin novedades") y los minutos. Sin eso no se guarda. El sistema ` +
+                   `registra ese preventivo (o cierra el que estaba programado) y el plan arranca de cero para esa máquina.`
+          },
+          {
+            titulo: "Configurar el plan",
+            texto: `<b>Configuración por tipo</b>: minutos (vacío = el estándar del Consolidado), de dónde sale el uso, % de uso, ` +
+                   `período (90 días), horas entre preventivos (vacío = automático), mínimo y máximo de días, franja, agrupar por ` +
+                   `zona, criticidad y activo; "Sugerido" propone un período según las roturas del último año. <b>Máquinas</b>: ` +
+                   `criticidad A/B/C, zona (para los tableros) y si entra al plan. <b>Horario, técnicos y franjas</b>: horario, ` +
+                   `% a planificar, cuántos días se puede adelantar o demorar para nivelar, hora de generar las OT, técnico de ` +
+                   `preventivos y de correctivos críticos, franjas (desayuno, almuerzo y las que hagan falta) y feriados propios. ` +
+                   `Un puesto marcado "Sin uso" en el Plano de planta saca del plan a sus máquinas.`
           }
         ]
       }

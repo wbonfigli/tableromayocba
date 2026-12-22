@@ -2424,7 +2424,14 @@ const CONTENIDO = {
                    `criticidad A/B/C, zona (para los tableros) y si entra al plan. <b>Horario, técnicos y franjas</b>: horario, ` +
                    `% a planificar, cuántos días se puede adelantar o demorar para nivelar, hora de generar las OT, técnico de ` +
                    `preventivos y de correctivos críticos, franjas (desayuno, almuerzo y las que hagan falta) y feriados propios. ` +
-                   `Un puesto marcado "Sin uso" en el Plano de planta saca del plan a sus máquinas.`
+                   `Un puesto marcado "Sin uso" en el Plano de planta saca del plan a sus máquinas. <b>Cómo se elige el tipo de ` +
+                   `cada máquina</b>: primero el <b>prefijo</b> con renglón propio (TO → 5160, CP → 5170); si el prefijo no tiene, el ` +
+                   `<b>tipo de la hoja Maquinas</b> (columna MAQUINA: HERRAMIENTAS ACCESORIOS → 5561, MAQUINAS HERRAMIENTAS → 5560); por ` +
+                   `último el nombre (una PS-MS1 cuyo tipo es MAQUINA DE SOLDAR va con "Maquina de soldar - MS"). Un tipo de máquina ` +
+                   `puede llevarse también prefijos que tienen renglón propio con "+ prefijos" en Configuración por tipo (MAQUINAS ` +
+                   `HERRAMIENTAS ya trae AB, FR, LI, PR, PM, RA, RO, SS, SE, TR: todas con la 5560; "-" = ninguno). Las que no encuentran tipo aparecen arriba en ` +
+                   `<b>"Máquinas sin tipo de preventivo"</b>, agrupadas por tipo de máquina: elegí la tarea del Consolidado (o cargá los ` +
+                   `minutos) y tocá <b>Agregar</b>, o <b>Sin preventivo</b> si no llevan (se corrige en Horario, técnicos y franjas).`
           }
         ]
       }

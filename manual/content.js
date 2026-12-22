@@ -2418,7 +2418,9 @@ const CONTENIDO = {
             titulo: "Configurar el plan",
             texto: `<b>Configuración por tipo</b>: minutos (vacío = el estándar del Consolidado), de dónde sale el uso, % de uso, ` +
                    `período (90 días), horas entre preventivos (vacío = automático), mínimo y máximo de días, franja, agrupar por ` +
-                   `zona, criticidad y activo; "Sugerido" propone un período según las roturas del último año. <b>Máquinas</b>: ` +
+                   `zona, criticidad y activo; "Sugerido" propone un período según las roturas del último año. Si cambiaron tiempos ` +
+                   `o se cargaron códigos nuevos en el Consolidado, <b>↻ Releer tiempos y prefijos del Consolidado</b> los toma al momento ` +
+                   `(si no, se releen solos cada 6 horas) y agrega los tipos que falten. <b>Máquinas</b>: ` +
                    `criticidad A/B/C, zona (para los tableros) y si entra al plan. <b>Horario, técnicos y franjas</b>: horario, ` +
                    `% a planificar, cuántos días se puede adelantar o demorar para nivelar, hora de generar las OT, técnico de ` +
                    `preventivos y de correctivos críticos, franjas (desayuno, almuerzo y las que hagan falta) y feriados propios. ` +

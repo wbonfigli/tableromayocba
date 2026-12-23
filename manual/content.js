@@ -2415,6 +2415,15 @@ const CONTENIDO = {
                    `registra ese preventivo (o cierra el que estaba programado) y el plan arranca de cero para esa máquina.`
           },
           {
+            titulo: "Horómetro y kilometraje (generadores, compresores, autoelevador, rodados)",
+            texto: `En <b>Configuración por tipo</b> poné la fuente de uso en <b>LECTURA</b>, la unidad (horas o km) y en "Hs / km ` +
+                   `entre prev." cada cuántas horas o kilómetros toca el preventivo (ej. 250 hs, 10.000 km). Desde ahí, al registrar ` +
+                   `una intervención de esas máquinas aparece el campo <b>Horómetro (hs)</b> o <b>Kilometraje (km)</b> con la última ` +
+                   `lectura; también se puede cargar suelta desde la ficha de la máquina ("Cargar hs / km"). El plan calcula el ` +
+                   `ritmo de uso con las lecturas y programa el preventivo cuando se llega a la lectura del último control + el ` +
+                   `intervalo. Si se carga una lectura menor que la anterior pregunta si se cambió el horómetro o el tablero.`
+          },
+          {
             titulo: "Configurar el plan",
             texto: `<b>Configuración por tipo</b>: minutos (vacío = el estándar del Consolidado), de dónde sale el uso, % de uso, ` +
                    `período (90 días), horas entre preventivos (vacío = automático), mínimo y máximo de días, franja, agrupar por ` +
